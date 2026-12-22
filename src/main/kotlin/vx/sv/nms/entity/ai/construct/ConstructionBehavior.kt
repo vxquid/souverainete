@@ -633,7 +633,7 @@ class ConstructionBehavior(
                 }
 
                 if (villager.digTicks % 3 == 0) {
-                    villager.swing(InteractionHand.MAIN_HAND)
+                    villager.swingForAttack(InteractionHand.MAIN_HAND)
                     bukkitWorld.playSound(block.location, block.blockData.soundGroup.hitSound, 0.8f, 1.0f)
                     bukkitWorld.spawnParticle(Particle.BLOCK, block.location.add(0.5, 0.5, 0.5), 8, block.blockData)
                 }
@@ -657,7 +657,7 @@ class ConstructionBehavior(
 
                 if (material.isAir) {
                     if (block.isLiquid) {
-                        if (villager.buildTicks % 5 == 0) villager.swing(InteractionHand.MAIN_HAND)
+                        if (villager.buildTicks % 5 == 0) villager.swingForAttack(InteractionHand.MAIN_HAND)
                         villager.buildTicks++
 
                         if (villager.buildTicks >= plugin.gameplayConfig.settlement.blockPlacementDelayTicks) {
@@ -724,7 +724,7 @@ class ConstructionBehavior(
                     villager.setItemInHand(InteractionHand.MAIN_HAND, expectedBlock)
                 }
 
-                if (villager.buildTicks % 5 == 0) villager.swing(InteractionHand.MAIN_HAND)
+                if (villager.buildTicks % 5 == 0) villager.swingForAttack(InteractionHand.MAIN_HAND)
                 villager.buildTicks++
 
                 val placementDelay = plugin.gameplayConfig.settlement.blockPlacementDelayTicks

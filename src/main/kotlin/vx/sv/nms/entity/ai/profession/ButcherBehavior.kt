@@ -77,7 +77,7 @@ class ButcherBehavior(
                 bukkitWorld.playSound(targetSheep.location, Sound.ENTITY_SHEEP_DEATH, 1.0f, 1.0f)
 
                 villager.setItemInHand(InteractionHand.MAIN_HAND, CraftItemStack.asNMSCopy(ItemStack(Material.IRON_AXE)))
-                villager.swing(InteractionHand.MAIN_HAND)
+                villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                 ShepherdBehavior.Companion.releaseReservations(villager.uuid)
                 cachedTargetSheep = null

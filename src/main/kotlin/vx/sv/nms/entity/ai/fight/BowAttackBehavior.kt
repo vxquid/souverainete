@@ -10,7 +10,6 @@ import net.minecraft.world.entity.ai.behavior.EntityTracker
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.MemoryStatus
 import net.minecraft.world.entity.ai.memory.WalkTarget
-import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.entity.projectile.ProjectileUtil
 import net.minecraft.world.item.BowItem
 import net.minecraft.world.item.Items
@@ -36,7 +35,7 @@ class BowAttackBehavior(
     private var unseenTicks = 0
 
     override fun checkExtraStartConditions(level: ServerLevel, villager: HumanoidVillager): Boolean {
-        val tactic = (villager as Villager).bukkitLivingEntity.combatTactic
+        val tactic = villager.bukkitEntity.combatTactic
         if (tactic == PartyManager.CombatTactic.MELEE) {
             return false
         }

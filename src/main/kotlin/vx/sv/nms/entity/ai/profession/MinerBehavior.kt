@@ -133,7 +133,7 @@ class MinerBehavior(
             }
 
             if (mineBlockTicks % 4 == 0) {
-                villager.swing(InteractionHand.MAIN_HAND)
+                villager.swingForAttack(InteractionHand.MAIN_HAND)
                 bukkitWorld.playSound(stoneBlock.location, Sound.BLOCK_STONE_HIT, 0.8f, 1.0f)
                 bukkitWorld.spawnParticle(Particle.BLOCK, stoneBlock.location.add(0.5, 0.5, 0.5), 6, stoneBlock.blockData)
             }

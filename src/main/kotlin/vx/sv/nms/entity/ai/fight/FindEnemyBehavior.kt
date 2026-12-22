@@ -7,7 +7,7 @@ import net.minecraft.world.entity.ai.behavior.Behavior
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.MemoryStatus
 import net.minecraft.world.entity.monster.Creeper
-import net.minecraft.world.entity.monster.EnderMan
+import net.minecraft.world.entity.monster.Enderman
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.monster.spider.Spider
 import org.bukkit.Bukkit
@@ -92,7 +92,7 @@ class FindEnemyBehavior(private val rangeSqr: Double = 144.0) :
         if (target is Monster) {
             if (target.target == attacker) return true
             if (target is Creeper) return false
-            if (target is EnderMan) return false
+            if (target is Enderman) return false
 
             if (target is Spider) {
                 val timeOfDay = attacker.level().world.time

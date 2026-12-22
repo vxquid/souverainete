@@ -11,7 +11,6 @@ import net.minecraft.world.entity.ai.behavior.EntityTracker
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.MemoryStatus
 import net.minecraft.world.entity.ai.memory.WalkTarget
-import net.minecraft.world.entity.npc.villager.Villager
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.ShieldItem
 import net.minecraft.world.phys.Vec3
@@ -39,7 +38,7 @@ class TacticalAttackBehavior(
     private var unseenTicks: Int = 0
 
     override fun checkExtraStartConditions(world: ServerLevel, villager: HumanoidVillager): Boolean {
-        val tactic = (villager as Villager).bukkitLivingEntity.combatTactic
+        val tactic = villager.bukkitEntity.combatTactic
         if (tactic == PartyManager.CombatTactic.RANGED) {
             return false
         }
@@ -124,7 +123,7 @@ class TacticalAttackBehavior(
             attackCooldown = attackDelay
             retreatCooldown = 15
 
-            villager.swing(InteractionHand.MAIN_HAND)
+            villager.swingForAttack(InteractionHand.MAIN_HAND)
             villager.doHurtTarget(villager.level() as ServerLevel, target)
         }
     }

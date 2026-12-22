@@ -729,7 +729,7 @@ class HumanoidVillager(
                 return@runTaskTimer
             }
             world.playSound(location, sound, 1F, 1F)
-            this.swing(InteractionHand.MAIN_HAND)
+            this.swingForAttack(InteractionHand.MAIN_HAND)
             ticks++
             if (ticks >= duration) {
                 this.setItemInHand(InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY)
@@ -776,7 +776,7 @@ class HumanoidVillager(
         this.yRot = targetYaw
         this.yHeadRot = targetYaw
         this.yBodyRot = targetYaw
-        this.hurtMarked = true
+        this.syncVelocity = true
 
         val arrowEntity = Arrow(level(), this, net.minecraft.world.item.ItemStack(Items.ARROW), weaponStack)
         val dist = sqrt(dX * dX + dZ * dZ)

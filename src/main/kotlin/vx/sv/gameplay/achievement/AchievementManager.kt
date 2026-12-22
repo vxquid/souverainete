@@ -122,7 +122,7 @@ class AchievementManager {
                     display.addProperty("hidden", false)
 
                     if (def.id == "root") {
-                        display.addProperty("background", "minecraft:textures/block/stone.png")
+                        display.addProperty("background", "minecraft:block/stone")
                     }
 
                     val criteria = JsonObject()

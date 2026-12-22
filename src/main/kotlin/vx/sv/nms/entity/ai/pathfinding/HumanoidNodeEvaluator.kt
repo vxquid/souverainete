@@ -90,7 +90,7 @@ class HumanoidNodeEvaluator : WalkNodeEvaluator() {
             val above2 = level.getBlockState(pos.above(2))
 
             // Если блок под ногами не воздух и сверху есть свободное пространство для жителя
-            if (!blockState.isAir && !above1.blocksMotion() && !above2.blocksMotion()) {
+            if (!blockState.isAir && !above1.`is`(BlockTags.BLOCKS_MOTION) && !above2.`is`(BlockTags.BLOCKS_MOTION)) {
                 parentY = tempY
             }
         }

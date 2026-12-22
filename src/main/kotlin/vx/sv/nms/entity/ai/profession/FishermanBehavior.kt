@@ -283,7 +283,7 @@ class FishermanBehavior(
 
                 farmTicks++
                 if (farmTicks == 10) {
-                    villager.swing(InteractionHand.MAIN_HAND)
+                    villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                     val bobberId = 1_500_000 + world.random.nextInt(100_000)
                     activeBobbers[villager.uuid] = bobberId
@@ -360,7 +360,7 @@ class FishermanBehavior(
                     bukkitWorld.spawnParticle(Particle.BUBBLE, waterLoc, 15, 0.15, 0.1, 0.15, 0.2)
                     bukkitWorld.spawnParticle(Particle.FISHING, waterLoc, 10, 0.3, 0.0, 0.3, 0.05)
 
-                    villager.swing(InteractionHand.MAIN_HAND)
+                    villager.swingForAttack(InteractionHand.MAIN_HAND)
                 }
 
                 if (farmTicks >= currentBiteTick + 15) {

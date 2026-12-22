@@ -200,7 +200,7 @@ class FarmerBehavior(
                 villager.brain.setMemory(MemoryModuleType.LOOK_TARGET, BlockPosTracker(targetCropPos!!))
 
                 farmTicks++
-                if (farmTicks % 3 == 0) villager.swing(InteractionHand.MAIN_HAND)
+                if (farmTicks % 3 == 0) villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                 if (farmTicks >= 10) {
                     farmTicks = 0
@@ -262,7 +262,7 @@ class FarmerBehavior(
                 villager.brain.setMemory(MemoryModuleType.LOOK_TARGET, BlockPosTracker(targetPlantPos!!))
 
                 farmTicks++
-                if (farmTicks % 3 == 0) villager.swing(InteractionHand.MAIN_HAND)
+                if (farmTicks % 3 == 0) villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                 if (farmTicks >= 5) {
                     farmTicks = 0
@@ -312,7 +312,7 @@ class FarmerBehavior(
                 }
 
                 farmTicks++
-                if (farmTicks % 3 == 0) villager.swing(InteractionHand.MAIN_HAND)
+                if (farmTicks % 3 == 0) villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                 if (farmTicks >= 5) {
                     farmTicks = 0
@@ -347,7 +347,7 @@ class FarmerBehavior(
                 }
 
                 farmTicks++
-                if (farmTicks % 3 == 0) villager.swing(InteractionHand.MAIN_HAND)
+                if (farmTicks % 3 == 0) villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                 if (farmTicks >= 10) {
                     farmTicks = 0

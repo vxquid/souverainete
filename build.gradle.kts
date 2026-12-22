@@ -3,8 +3,8 @@ import xyz.jpenilla.resourcefactory.bukkit.Permission
 
 plugins {
   kotlin("jvm") version "2.3.0"
-  id("io.papermc.paperweight.userdev") version "2.0.0-beta.21"
-  id("xyz.jpenilla.run-paper") version "3.0.2" // Adds runServer and runMojangMappedServer tasks for testing
+  id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
+  id("xyz.jpenilla.run-paper") version "3.1.0"
   id("xyz.jpenilla.resource-factory-bukkit-convention") version "1.3.1" // Generates plugin.yml based on the Gradle config
   id("com.gradleup.shadow") version "9.2.2"
   id("com.github.gmazzo.buildconfig") version "5.4.0"
@@ -15,7 +15,7 @@ val buildSuffix = if (isPremiumBuild) "premium" else "free"
 val javaVersion = 25
 
 group = "souverainete"
-version = "1.0.8"
+version = "1.0.9"
 description = "The definitive overhaul of villager intelligence and society."
 
 buildConfig {
@@ -30,7 +30,7 @@ bukkitPluginYaml {
   depend = listOf("packetevents")
   softDepend = listOf("MythicMobs")
   authors.add("vxquid")
-  apiVersion = "26.2"
+  apiVersion = "26.3"
 
   permissions {
     register("sv.player.settings") {
@@ -67,15 +67,15 @@ repositories {
 }
 
 dependencies {
-  paperweight.paperDevBundle("26.2.build.+")
+  paperweight.paperDevBundle("26.3.build.+")
   implementation(kotlin("stdlib"))
   implementation("com.squareup.okhttp3:okhttp:4.12.0")
   implementation("com.google.code.gson:gson:2.11.0")
-  implementation("com.github.cryptomorin:XSeries:13.7.0") // Обновлено до 13.7.0 (поддержка MC 26)
+  implementation("com.github.cryptomorin:XSeries:14.0.0") // Обновлено до 14.0.0 (поддержка MC 26.3)
   implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
   implementation("org.yaml:snakeyaml:1.33") // Специфическая версия YAML сохранена
   compileOnly(files("libs/vivaldi-1.0.0-all.jar"))
-  compileOnly("com.github.retrooper:packetevents-spigot:2.13.0")
+  compileOnly("com.github.retrooper:packetevents-spigot:2.15.1")
   compileOnly("org.geysermc.geyser:api:2.9.0-SNAPSHOT")
   compileOnly("org.geysermc.floodgate:api:2.2.4-SNAPSHOT")
 }

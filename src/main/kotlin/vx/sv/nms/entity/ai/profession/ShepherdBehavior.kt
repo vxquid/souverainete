@@ -208,7 +208,7 @@ class ShepherdBehavior(
                                 Material.SHEARS
                             )
                         ))
-                    villager.swing(InteractionHand.MAIN_HAND)
+                    villager.swingForAttack(InteractionHand.MAIN_HAND)
 
                     releaseReservations(villager.uuid)
                     cachedTargetSheep = null
