@@ -352,14 +352,15 @@ class ReputationTracker : Listener {
 
             if (voices.isNotEmpty()) {
                 val voice = voices.random()
-                val sound = voice.sound.get() ?: Sound.INTENTIONALLY_EMPTY
-                var pitch = Random.nextDouble(voice.min, voice.max).toFloat()
+                voice.sound.get()?.let { sound ->
+                    var pitch = Random.nextDouble(voice.min, voice.max).toFloat()
 
-                if (isAggressive) pitch *= 0.85f
+                    if (isAggressive) pitch *= 0.85f
 
-                try {
-                    entity.world.playSound(entity.location, sound, 1.0f, pitch)
-                } catch (_: Exception) {}
+                    try {
+                        entity.world.playSound(entity.location, sound, 1.0f, pitch)
+                    } catch (_: Exception) {}
+                }
             }
         }
     }

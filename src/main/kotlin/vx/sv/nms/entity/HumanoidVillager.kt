@@ -114,7 +114,7 @@ class HumanoidVillager(
         this.moveControl = VillagerSwimMoveControl(this)
 
         this.setPathfindingMalus(PathType.WATER, 8.0F)
-        this.setPathfindingMalus(PathType.TRAPDOOR, -1.0F)
+        this.setPathfindingMalus(PathType.DROP_DOWN, -1.0F)
 
         val bukkitVillager = this.bukkitEntity as? org.bukkit.entity.Villager
         if (bukkitVillager != null) {

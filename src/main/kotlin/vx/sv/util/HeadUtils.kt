@@ -13,7 +13,7 @@ object HeadUtils {
         val head = ItemStack(Material.PLAYER_HEAD)
         val meta = head.itemMeta as SkullMeta
 
-        val profile = GameProfile(UUID.randomUUID(), null)
+        val profile = GameProfile(UUID.randomUUID(), "")
         profile.properties.put("textures", Property("textures", textureValue, textureSignature))
 
         try {

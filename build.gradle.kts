@@ -4,7 +4,7 @@ import xyz.jpenilla.resourcefactory.bukkit.Permission
 plugins {
   kotlin("jvm") version "2.3.0"
   id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
-  id("xyz.jpenilla.run-paper") version "3.1.0"
+  id("xyz.jpenilla.run-paper") version "3.1.0" // Adds runServer and runMojangMappedServer tasks for testing
   id("xyz.jpenilla.resource-factory-bukkit-convention") version "1.3.1" // Generates plugin.yml based on the Gradle config
   id("com.gradleup.shadow") version "9.2.2"
   id("com.github.gmazzo.buildconfig") version "5.4.0"
@@ -15,7 +15,7 @@ val buildSuffix = if (isPremiumBuild) "premium" else "free"
 val javaVersion = 25
 
 group = "souverainete"
-version = "1.0.9"
+version = "1.0.10"
 description = "The definitive overhaul of villager intelligence and society."
 
 buildConfig {
@@ -30,7 +30,7 @@ bukkitPluginYaml {
   depend = listOf("packetevents")
   softDepend = listOf("MythicMobs")
   authors.add("vxquid")
-  apiVersion = "26.3"
+  apiVersion = "26.4.1"
 
   permissions {
     register("sv.player.settings") {
@@ -67,11 +67,11 @@ repositories {
 }
 
 dependencies {
-  paperweight.paperDevBundle("26.3.build.+")
+  paperweight.paperDevBundle("26.4.1.build.+")
   implementation(kotlin("stdlib"))
   implementation("com.squareup.okhttp3:okhttp:4.12.0")
   implementation("com.google.code.gson:gson:2.11.0")
-  implementation("com.github.cryptomorin:XSeries:14.0.0") // Обновлено до 14.0.0 (поддержка MC 26.3)
+  implementation("com.github.cryptomorin:XSeries:14.1.0") // Обновлено до 14.1.0 (поддержка MC 26.4)
   implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
   implementation("org.yaml:snakeyaml:1.33") // Специфическая версия YAML сохранена
   compileOnly(files("libs/vivaldi-1.0.0-all.jar"))

@@ -634,7 +634,7 @@ class ConstructionBehavior(
 
                 if (villager.digTicks % 3 == 0) {
                     villager.swingForAttack(InteractionHand.MAIN_HAND)
-                    bukkitWorld.playSound(block.location, block.blockData.soundGroup.hitSound, 0.8f, 1.0f)
+                    block.blockData.soundGroup.hitSound?.let { bukkitWorld.playSound(block.location, it, 0.8f, 1.0f) }
                     bukkitWorld.spawnParticle(Particle.BLOCK, block.location.add(0.5, 0.5, 0.5), 8, block.blockData)
                 }
 
@@ -745,7 +745,7 @@ class ConstructionBehavior(
                         if (isPathTransformation) {
                             bukkitWorld.playSound(block.location, Sound.ITEM_SHOVEL_FLATTEN, 1.0f, 1.0f)
                         } else {
-                            bukkitWorld.playSound(block.location, assigned.blockData.soundGroup.placeSound, 1.0f, 1.0f)
+                            assigned.blockData.soundGroup.placeSound?.let { bukkitWorld.playSound(block.location, it, 1.0f, 1.0f) }
                         }
 
                         job.completeBlock(assigned)
